@@ -589,7 +589,7 @@ class ConformalPredictor:
         """
         # Remove cached data if needed (case of IdSplitter)
         is_cached = False
-        if save_data and hasattr(self.splitter, "_split"):
+        if not save_data and hasattr(self.splitter, "_split"):
             cached = self.splitter._split
             is_cached = True
             self.splitter._split = None
